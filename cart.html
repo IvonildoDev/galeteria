@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Carrinho | Galeteria Express</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cart-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .cart-items {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1.5rem;
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            align-items: center;
+        }
+
+        .cart-item-img {
+            width: 100px;
+            height: 100px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        .cart-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .cart-item-info p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--bg-light);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .cart-summary {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .summary-total {
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .upsell-section {
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 992px) {
+            .cart-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-utensils"></i>
+                Galeteria<span>.</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="menu.html">Cardápio</a></li>
+                    <li><a href="contact.html">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="menu.html" class="btn btn-outline"
+                    style="color: var(--text-main); border-color: var(--border);">Continuar Comprando</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="section-padding">
+        <div class="container">
+            <h1 style="margin-bottom: 2rem;">Seu Carrinho</h1>
+
+            <div class="cart-wrapper">
+                <div class="cart-items" id="cart-items-container">
+                    <div class="cart-item">
+                        <div class="cart-item-img"><img src="images/hero_chicken.png" alt="Galeto"></div>
+                        <div class="cart-item-info">
+                            <h4>Frango Assado Tradicional</h4>
+                            <p>Com farofa de miúdos e batatas coradas.</p>
+                            <span class="price">R$ 49,90</span>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn"><i class="fas fa-minus"></i></button>
+                            <span>1</span>
+                            <button class="qty-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <button class="text-muted" style="background: none; border: none; font-size: 1.2rem;"><i
+                                class="fas fa-trash-alt"></i></button>
+                    </div>
+                </div>
+
+                <div class="cart-summary">
+                    <h3>Resumo do Pedido</h3>
+                    <div style="margin-top: 2rem;">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span>R$ 49,90</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Taxa de Entrega</span>
+                            <span>R$ 5,00</span>
+                        </div>
+                        <div class="summary-row" style="color: #27ae60; font-weight: 600;">
+                            <span>Desconto</span>
+                            <span>- R$ 0,00</span>
+                        </div>
+                        <div class="summary-total summary-row">
+                            <span>Total</span>
+                            <span class="text-primary">R$ 54,90</span>
+                        </div>
+
+                        <div class="form-group" style="margin: 2rem 0;">
+                            <div class="flex" style="gap: 0.5rem;">
+                                <input type="text" placeholder="Cupom de desconto"
+                                    style="flex: 1; padding: 0.8rem; border: 1px solid var(--border); border-radius: var(--radius-sm);">
+                                <button class="btn btn-primary"
+                                    style="padding: 0 1rem; border-radius: var(--radius-sm);">Aplicar</button>
+                            </div>
+                        </div>
+
+                        <a href="checkout.html" class="btn btn-primary"
+                            style="width: 100%; border-radius: var(--radius-md);">Finalizar Pedido <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="upsell-section">
+                <h3>Que tal adicionar?</h3>
+                <div class="partners-grid" style="margin-top: 2rem;">
+                    <div class="partner-card">
+                        <div class="partner-image"><img src="images/menu_maionese.png" alt="Maionese"></div>
+                        <h4>Maionese Especial</h4>
+                        <button class="btn btn-outline"
+                            style="color: var(--primary); border-color: var(--primary); padding: 0.5rem 1rem; margin-top: 0.5rem;">Adicionar</button>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-image"><img src="images/menu_polenta.png" alt="Polenta"></div>
+                        <h4>Extra Polenta</h4>
+                        <button class="btn btn-outline"
+                            style="color: var(--primary); border-color: var(--primary); padding: 0.5rem 1rem; margin-top: 0.5rem;">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Pedido | Galeteria do Chefe</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .checkout-step {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .step-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: var(--white);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .delivery-toggle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .toggle-option {
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .toggle-option.active {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .payment-option {
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .payment-option.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 1px var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="header">
+        <div class="container">
+            <a href="index.html" class="logo">Galeteria<span>.</span></a>
+            <div style="font-size: 0.9rem; color: var(--text-muted);">
+                <i class="fas fa-lock"></i> Checkout Seguro
+            </div>
+        </div>
+    </header>
+
+    <main class="section-padding">
+        <div class="container">
+            <h1 style="margin-bottom: 2rem;">Finalizar Pedido</h1>
+
+            <div class="cart-wrapper">
+                <div class="checkout-content">
+                    <!-- Step 1: Dados do Cliente -->
+                    <div class="checkout-step">
+                        <div class="step-title">
+                            <span class="step-number">1</span>
+                            <h3>Seus Dados</h3>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Nome Completo</label>
+                                <input type="text" placeholder="Como devemos te chamar?">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fab fa-whatsapp"></i> Telefone / WhatsApp</label>
+                                <input type="tel" placeholder="(00) 00000-0000">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label><i class="fas fa-envelope"></i> E-mail (Opcional)</label>
+                            <input type="email" placeholder="Para receber a nota fiscal">
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Entrega -->
+                    <div class="checkout-step">
+                        <div class="step-title">
+                            <span class="step-number">2</span>
+                            <h3>Forma de Recebimento</h3>
+                        </div>
+
+                        <div class="delivery-toggle">
+                            <div class="toggle-option active">
+                                <i class="fas fa-motorcycle"></i>
+                                <span>Entrega</span>
+                            </div>
+                            <div class="toggle-option">
+                                <i class="fas fa-store"></i>
+                                <span>Retirada</span>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>CEP</label>
+                                <input type="text" placeholder="00000-000">
+                            </div>
+                            <div class="form-group">
+                                <label>Cidade</label>
+                                <input type="text" value="São Paulo" readonly>
+                            </div>
+                        </div>
+                        <div class="form-grid" style="margin-top: 1rem;">
+                            <div class="form-group" style="flex: 2;">
+                                <label>Endereço</label>
+                                <input type="text" placeholder="Rua, Avenida, Praça...">
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label>Número</label>
+                                <input type="text" placeholder="Ex: 123">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0; margin-top: 1rem;">
+                            <label>Complemento e Referência</label>
+                            <input type="text" placeholder="Apto, Bloco, Próximo ao...">
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Pagamento -->
+                    <div class="checkout-step">
+                        <div class="step-title">
+                            <span class="step-number">3</span>
+                            <h3>Pagamento</h3>
+                        </div>
+
+                        <div class="payment-option active">
+                            <div class="flex align-center gap-1">
+                                <i class="far fa-credit-card" style="font-size: 1.2rem;"></i>
+                                <span>Cartão de Crédito</span>
+                            </div>
+                            <div
+                                style="width: 20px; height: 20px; border: 2px solid var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 10px; height: 10px; background: var(--primary); border-radius: 50%;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="payment-option">
+                            <div class="flex align-center gap-1">
+                                <i class="fas fa-qrcode" style="font-size: 1.2rem;"></i>
+                                <span>Pix <span class="badge"
+                                        style="position: static; margin-left: 0.5rem; font-size: 0.6rem;">Economize
+                                        5%</span></span>
+                            </div>
+                            <div
+                                style="width: 20px; height: 20px; border: 2px solid var(--border); border-radius: 50%;">
+                            </div>
+                        </div>
+                        <div class="payment-option">
+                            <div class="flex align-center gap-1">
+                                <i class="fas fa-money-bill-wave" style="font-size: 1.2rem;"></i>
+                                <span>Dinheiro</span>
+                            </div>
+                            <div
+                                style="width: 20px; height: 20px; border: 2px solid var(--border); border-radius: 50%;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-summary">
+                    <h3>Resumo do Pedido</h3>
+                    <div style="margin-top: 2rem;">
+                        <div class="flex justify-between m-b-1">
+                            <span>Subtotal</span>
+                            <span>R$ 49,90</span>
+                        </div>
+                        <div class="flex justify-between m-b-1">
+                            <span>Taxa de Entrega</span>
+                            <span>R$ 5,00</span>
+                        </div>
+                        <div class="summary-total flex justify-between align-center"
+                            style="border-top: 1px solid var(--border); padding-top: 1.5rem; margin-top: 1.5rem;">
+                            <span>Total</span>
+                            <span class="text-primary">R$ 54,90</span>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 2rem;">Finalizar Compra <i
+                                class="fas fa-check-circle"></i></button>
+                        <p class="text-center m-t-2" style="font-size: 0.8rem; color: var(--text-muted); opacity: 0.7;">
+                            <i class="fas fa-lock"></i> Seus dados estão 100% seguros
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
