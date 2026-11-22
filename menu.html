@@ -4,86 +4,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cardápio | Galeteria Dourada</title>
+    <title>Cardápio | Galeteria</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        .page-header {
-            background: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.4)), url('images/hero_chicken.png');
-            background-size: cover;
-            background-position: center;
-            padding: 8rem 0 4rem;
-            color: var(--white);
-            text-align: center;
-        }
-
-        .filter-container {
-            margin: 3rem 0;
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            padding: 0.8rem 1.5rem;
-            border-radius: var(--radius-lg);
-            background: var(--white);
-            border: 1px solid var(--border);
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .filter-btn.active {
-            background: var(--primary);
-            color: var(--white);
-            border-color: var(--primary);
-        }
-
-        .search-bar {
-            max-width: 600px;
-            margin: 0 auto 3rem;
-            position: relative;
-        }
-
-        .search-bar input {
-            width: 100%;
-            padding: 1rem 1.5rem 1rem 3.5rem;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-            font-size: 1rem;
-            background: var(--bg-light);
-        }
-
-        .search-bar i {
-            position: absolute;
-            left: 1.5rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-        }
-
         .cart-float {
+            display: none;
             position: fixed;
-            bottom: 2rem;
-            right: 2rem;
+            bottom: 5.25rem;
+            left: 1rem;
+            right: 1rem;
             background: var(--primary);
-            color: var(--white);
-            padding: 1rem 2rem;
-            border-radius: var(--radius-lg);
+            color: var(--on-primary);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-md);
             box-shadow: var(--shadow-lg);
-            display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 1rem;
             z-index: 100;
-            font-weight: 600;
+            font-weight: 700;
+        }
+
+        @media (max-width: 1024px) {
+            .cart-float.has-items {
+                display: flex;
+            }
         }
     </style>
 </head>
 
 <body>
+
+    <div class="status-bar">
+        <div class="container">
+            <span><span class="status-dot" id="status-dot"></span><span id="status-text">Verificando horário...</span></span>
+            <span class="status-extra">Retirada no balcão grátis</span>
+        </div>
+    </div>
 
     <header id="header">
         <div class="container">
@@ -91,7 +49,7 @@
                 <i class="fas fa-utensils"></i>
                 Galeteria<span>.</span>
             </a>
-            <nav>
+            <nav id="main-nav">
                 <ul>
                     <li><a href="index.html">Início</a></li>
                     <li><a href="menu.html" class="active">Cardápio</a></li>
@@ -99,207 +57,231 @@
                 </ul>
             </nav>
             <div class="header-actions">
-                <a href="cart.html" class="btn btn-primary"><span id="cart-btn-count">0</span> Carrinho</a>
+                <a href="cart.html" class="cart-icon" aria-label="Carrinho">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cart-btn-count">0</span>
+                </a>
             </div>
         </div>
     </header>
 
-    <div class="page-header">
+    <div class="menu-bar">
         <div class="container">
-            <h1>Cardápio Completo</h1>
-            <p>O verdadeiro sabor do galeto assado, pronto para você.</p>
+            <div class="menu-search">
+                <label for="menu-search" class="sr-only">Buscar no cardápio</label>
+                <input type="text" id="menu-search" placeholder="Buscar no cardápio" autocomplete="off">
+            </div>
+            <div class="menu-tabs" id="menu-tabs">
+                <a href="#galetos" class="menu-tab active">Galetos <span>2</span></a>
+                <a href="#acompanhamentos" class="menu-tab">Acompanhamentos <span>3</span></a>
+                <a href="#bebidas" class="menu-tab">Bebidas <span>3</span></a>
+                <a href="#sobremesas" class="menu-tab">Sobremesas <span>2</span></a>
+            </div>
         </div>
     </div>
 
-    <main class="section-padding">
-        <div class="container">
-            <div class="search-bar">
-                <i class="fas fa-search"></i>
-                <input type="text" placeholder="Buscar pratos, acompanhamentos...">
+    <main>
+        <div class="container menu-layout">
+            <div class="menu-list">
+                <section class="menu-section" id="galetos-sec">
+                    <h2 id="galetos">Frangos assados</h2>
+                    <div class="item-grid">
+                        <article class="item-card product-card">
+                            <img src="images/hero_chicken.png" alt="Frango inteiro">
+                            <div class="item-body">
+                                <h3>Frango Inteiro Tradicional</h3>
+                                <p>Ervas finas, assado lentamente. Serve 3-4 pessoas.</p>
+                                <div class="item-foot">
+                                    <span class="price">R$ 49,90</span>
+                                    <button class="add-btn">Adicionar</button>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="item-card product-card">
+                            <img src="images/menu_combo_familia.png" alt="Combo Família">
+                            <div class="item-body">
+                                <h3>Combo Família Premium <span class="tag-promo">Promo</span></h3>
+                                <p>1 frango, 2 acompanhamentos grandes e refrigerante 2L.</p>
+                                <div class="item-foot">
+                                    <span class="price">R$ 89,90</span>
+                                    <button class="add-btn">Adicionar</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="menu-section" id="acompanhamentos-sec">
+                    <h2 id="acompanhamentos">Acompanhamentos</h2>
+                    <div class="item-grid">
+                        <article class="item-card product-card">
+                            <img src="images/menu_polenta.png" alt="Polenta Frita">
+                            <div class="item-body">
+                                <h3>Polenta Frita Crocante</h3>
+                                <p>Porção generosa com parmesão ralado.</p>
+                                <div class="item-foot">
+                                    <span class="price">R$ 18,90</span>
+                                    <button class="add-btn">Adicionar</button>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="item-card product-card">
+                            <img src="images/menu_maionese.png" alt="Maionese">
+                            <div class="item-body">
+                                <h3>Maionese Caseira</h3>
+                                <p>Batatas selecionadas e tempero especial.</p>
+                                <div class="item-foot">
+                                    <span class="price">R$ 15,90</span>
+                                    <button class="add-btn">Adicionar</button>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="item-card product-card">
+                            <img src="images/menu_salad_mista.png" alt="Salada">
+                            <div class="item-body">
+                                <h3>Salada Mista de Verão</h3>
+                                <p>Alface, tomate cereja, cebola roxa e pepino.</p>
+                                <div class="item-foot">
+                                    <span class="price">R$ 12,90</span>
+                                    <button class="add-btn">Adicionar</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="menu-section" id="bebidas-sec">
+                    <h2 id="bebidas">Bebidas</h2>
+                    <div class="item-grid">
+                        <article class="item-card product-card">
+                            <img src="images/menu_coca_cola.png" alt="Refrigerante lata">
+                            <div class="item-body">
+                                <h3>Refrigerante Lata 350ml</h3>
+                                <p>Coca-Cola, Guaraná Antarctica ou Sprite geladinho.</p>
+                                <div class="item-foot">
+                                    <span class="price">R$ 6,00</span>
+                                    <button class="add-btn">Adicionar</button>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="item-card product-card">
+                            <img src="images/menu_coca_cola.png" alt="Refrigerante 2L">
+                            <div class="item-body">
+                                <h3>Refrigerante 2L</h3>
+                                <p>Ideal para compartilhar com a família.</p>
+                                <div class="item-foot">
+                                    <span class="price">R$ 14,00</span>
+                                    <button class="add-btn">Adicionar</button>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="item-card product-card">
+                            <img src="images/suco.png" alt="Suco Natural">
+                            <div class="item-body">
+                                <h3>Suco Natural Laranja</h3>
+                                <p>100% natural, espremido na hora. Garrafa 500ml.</p>
+                                <div class="item-foot">
+                                    <span class="price">R$ 12,00</span>
+                                    <button class="add-btn">Adicionar</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="menu-section" id="sobremesas-sec">
+                    <h2 id="sobremesas">Sobremesas</h2>
+                    <div class="item-grid">
+                        <article class="item-card product-card">
+                            <img src="images/pudin.jfif" alt="Pudim">
+                            <div class="item-body">
+                                <h3>Pudim de Leite Condensado</h3>
+                                <p>Sobremesa clássica com calda de caramelo artesanal.</p>
+                                <div class="item-foot">
+                                    <span class="price">R$ 12,00</span>
+                                    <button class="add-btn">Adicionar</button>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="item-card product-card">
+                            <img src="images/bolo.png" alt="Bolo de Chocolate">
+                            <div class="item-body">
+                                <h3>Bolo de Chocolate Belga</h3>
+                                <p>Fatia de bolo úmido com cobertura de brigadeiro.</p>
+                                <div class="item-foot">
+                                    <span class="price">R$ 15,00</span>
+                                    <button class="add-btn">Adicionar</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <p class="no-results" id="no-results">Nenhum item encontrado para essa busca.</p>
             </div>
 
-            <div class="filter-container">
-                <a href="#galetos" class="filter-btn"><i class="fas fa-drumstick-bite"></i> Galetos</a>
-                <a href="#acompanhamentos" class="filter-btn"><i class="fas fa-bowl-food"></i> Acompanhamentos</a>
-                <a href="#bebidas" class="filter-btn"><i class="fas fa-glass-water"></i> Bebidas</a>
-                <a href="#sobremesas" class="filter-btn"><i class="fas fa-ice-cream"></i> Sobremesas</a>
-            </div>
-
-            <h2 id="galetos" style="margin-top: 2rem; margin-bottom: 2rem;">Frangos Assados</h2>
-            <div class="product-grid">
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="images/hero_chicken.png" alt="Frango Inteiro">
-                        <span class="badge">Destaque</span>
-                    </div>
-                    <div class="product-info">
-                        <h3>Frango Inteiro Tradicional</h3>
-                        <p>Suculento, temperado com ervas finas e assado lentamente. Serve 3-4 pessoas.</p>
-                        <div class="product-footer">
-                            <span class="price">R$ 49,90</span>
-                            <button class="add-btn"><i class="fas fa-plus"></i></button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="images/menu_combo_familia.png" alt="Combo Família">
-                        <span class="badge">Promoção</span>
-                    </div>
-                    <div class="product-info">
-                        <h3>Combo Família Premium</h3>
-                        <p>1 Frango Inteiro + 2 Acompanhamentos Grandes + 1 Refrigerante 2L.</p>
-                        <div class="product-footer">
-                            <span class="price">R$ 89,90</span>
-                            <button class="add-btn"><i class="fas fa-plus"></i></button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <h2 id="acompanhamentos" style="margin-top: 4rem; margin-bottom: 2rem;">Acompanhamentos</h2>
-            <div class="product-grid">
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="images/menu_polenta.png" alt="Polenta Frita">
-                    </div>
-                    <div class="product-info">
-                        <h3>Polenta Frita Crocante</h3>
-                        <p>Porção generosa de polenta frita com queijo parmesão ralado.</p>
-                        <div class="product-footer">
-                            <span class="price">R$ 18,90</span>
-                            <button class="add-btn"><i class="fas fa-plus"></i></button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="images/menu_maionese.png" alt="Maionese">
-                    </div>
-                    <div class="product-info">
-                        <h3>Maionese Caseira</h3>
-                        <p>Receita da vovó, com batatas selecionadas e tempero especial.</p>
-                        <div class="product-footer">
-                            <span class="price">R$ 15,90</span>
-                            <button class="add-btn"><i class="fas fa-plus"></i></button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="images/menu_salad_mista.png" alt="Salada">
-                    </div>
-                    <div class="product-info">
-                        <h3>Salada Mista de Verão</h3>
-                        <p>Alface, tomate cereja, cebola roxa, pepino e molho especial.</p>
-                        <div class="product-footer">
-                            <span class="price">R$ 12,90</span>
-                            <button class="add-btn"><i class="fas fa-plus"></i></button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <h2 id="bebidas" style="margin-top: 4rem; margin-bottom: 2rem;">Bebidas</h2>
-            <div class="product-grid">
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="images/menu_coca_cola.png" alt="Coca-Cola">
-                    </div>
-                    <div class="product-info">
-                        <h3>Refrigerante Lata 350ml</h3>
-                        <p>Coca-Cola, Guaraná Antarctica ou Sprite geladinho.</p>
-                        <div class="product-footer">
-                            <span class="price">R$ 6,00</span>
-                            <button class="add-btn"><i class="fas fa-plus"></i></button>
-                        </div>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="images/menu_coca_cola.png" alt="Coca-Cola 2L" style="filter: brightness(0.9);">
-                    </div>
-                    <div class="product-info">
-                        <h3>Refrigerante 2L</h3>
-                        <p>Acompanhamento ideal para compartilhar com a família.</p>
-                        <div class="product-footer">
-                            <span class="price">R$ 14,00</span>
-                            <button class="add-btn"><i class="fas fa-plus"></i></button>
-                        </div>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="images/suco.png" alt="Suco Natural">
-                    </div>
-                    <div class="product-info">
-                        <h3>Suco Natural Laranja</h3>
-                        <p>100% natural, espremido na hora. Garrafa 500ml.</p>
-                        <div class="product-footer">
-                            <span class="price">R$ 12,00</span>
-                            <button class="add-btn"><i class="fas fa-plus"></i></button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <h2 id="sobremesas" style="margin-top: 4rem; margin-bottom: 2rem;">Sobremesas</h2>
-            <div class="product-grid">
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="images/pudin.jfif" alt="Pudim">
-                    </div>
-                    <div class="product-info">
-                        <h3>Pudim de Leite Condensado</h3>
-                        <p>A sobremesa clássica com calda de caramelo artesanal.</p>
-                        <div class="product-footer">
-                            <span class="price">R$ 12,00</span>
-                            <button class="add-btn"><i class="fas fa-plus"></i></button>
-                        </div>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="images/bolo.png" alt="Bolo de Chocolate">
-                    </div>
-                    <div class="product-info">
-                        <h3>Bolo de Chocolate Belga</h3>
-                        <p>Fatia de bolo úmido com cobertura generosa de brigadeiro.</p>
-                        <div class="product-footer">
-                            <span class="price">R$ 15,00</span>
-                            <button class="add-btn"><i class="fas fa-plus"></i></button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <aside class="order-box" aria-label="Resumo do pedido">
+                <h3>Seu pedido</h3>
+                <div id="order-lines"><p class="order-empty">Seu carrinho está vazio. Adicione itens do cardápio.</p></div>
+                <div class="order-total"><span>Total</span><strong id="order-total">R$ 0,00</strong></div>
+                <a href="cart.html" class="btn btn-primary">Finalizar pedido</a>
+            </aside>
         </div>
     </main>
 
-    <a href="cart.html" class="cart-float">
-        <i class="fas fa-shopping-bag"></i>
-        <span>Carrinho (<span id="float-cart-count">0</span>)</span>
-        <span class="price" id="float-cart-total">R$ 0,00</span>
+    <a href="cart.html" class="cart-float" id="cart-float">
+        <span><i class="fas fa-shopping-bag"></i> Carrinho (<span id="float-cart-count">0</span>)</span>
+        <span id="float-cart-total">R$ 0,00</span>
     </a>
 
     <footer>
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-about">
-                    <a href="#" class="logo">
+                    <a href="index.html" class="logo">
                         <i class="fas fa-utensils"></i>
                         Galeteria<span>.</span>
                     </a>
                     <p>Tradição em servir o melhor frango assado da região. Sabor caseiro, ingredientes de qualidade e
                         atendimento especial.</p>
                 </div>
-                <!-- ... repeat footer or use a component.js for global footer ... -->
+                <div class="footer-col">
+                    <h4>Navegue</h4>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="menu.html">Cardápio</a></li>
+                        <li><a href="contact.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> (11) 99999-9999</li>
+                        <li><i class="fas fa-envelope"></i> contato@galeteria.com</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Horários</h4>
+                    <ul>
+                        <li>Seg - Sex: 11h - 15h / 18h - 22h</li>
+                        <li>Sáb - Dom: 11h - 23h</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> Galeteria. Todos os direitos reservados.</p>
             </div>
         </div>
     </footer>
 
+    <nav class="bottom-nav" aria-label="Navegação principal">
+        <a href="index.html"><i class="fas fa-house"></i><span>Início</span></a>
+        <a href="menu.html" class="active"><i class="fas fa-utensils"></i><span>Cardápio</span></a>
+        <a href="cart.html"><i class="fas fa-shopping-bag"></i><span>Carrinho</span><b class="cart-badge js-cart-count">0</b></a>
+        <a href="contact.html"><i class="fas fa-location-dot"></i><span>Contato</span></a>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="js/main.js"></script>
 </body>
 
